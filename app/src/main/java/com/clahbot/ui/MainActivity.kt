@@ -120,7 +120,7 @@ import com.clahbot.data.models.MacroSettingsDraft
 import com.clahbot.data.models.SessionAggregator
 import com.clahbot.execution.MacroTimeline
 import com.clahbot.service.FloatingMenuService
-import com.clahbot.ui.theme.Yalla Ludo ClickerTheme
+import com.clahbot.ui.theme.YallaLudoClickerTheme
 import com.clahbot.ui.theme.ElectricBlue
 import com.clahbot.ui.theme.Hairline
 import com.clahbot.ui.theme.PauseAmber
@@ -169,7 +169,7 @@ class MainActivity : ComponentActivity() {
             val settings by SettingsStore.get(this).settings.collectAsState()
             val historyRequest by historyRequests.collectAsState()
             val permissionsTick by permissionRefresh.collectAsState()
-            Yalla Ludo ClickerTheme(settings.theme) {
+            YallaLudoClickerTheme(settings.theme) {
                 DashboardScreen(
                     viewModel = viewModel,
                     startWithHistory = startWithHistory,
