@@ -2566,6 +2566,16 @@ class FloatingMenuService : Service() {
     // -------------------------------------------------------------- playback
 
     private fun startPlayback(macro: Macro) {
+        if (macro.gamePackage != "com.yalla.yallagames") {
+            toast("This recording is not marked for Yalla Ludo. Record it again in Yalla Ludo.")
+            BotState.setStatus("Playback blocked: wrong game target")
+            return
+        }
+        if (!ClahAccessibilityService.isGameForeground()) {
+            toast("Open Yalla Ludo before starting playback")
+            BotState.setStatus("Playback blocked: Yalla Ludo is not in the foreground")
+            return
+        }
         if (preparingPassive) {
             toast("Capture is starting…")
             return
@@ -3760,6 +3770,8 @@ class FloatingMenuService : Service() {
             deviceWidth = screenWidth,
             deviceHeight = screenHeight,
             orientation = currentOrientation(),
+            gamePackage = "com.yalla.yallagames",
+            stopOnBackground = true,
             gestures = gestures,
             repeatMode = prefs.defaultRepeat,
             speedMultiplier = MacroTimeline.clampSpeed(prefs.defaultSpeed),
