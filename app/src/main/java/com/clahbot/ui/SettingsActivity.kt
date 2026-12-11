@@ -76,7 +76,7 @@ import com.clahbot.input.InputAccessManager
 import com.clahbot.overlay.BubbleCorner
 import com.clahbot.service.FloatingMenuService
 import com.clahbot.ui.dashboard.acScrollFade
-import com.clahbot.ui.theme.AutoClashTheme
+import com.clahbot.ui.theme.YallaLudoClickerTheme
 import com.clahbot.update.GitHubUpdater
 import com.clahbot.update.UpdateRelease
 import com.clahbot.ui.theme.ElectricBlue
@@ -121,7 +121,7 @@ class SettingsActivity : ComponentActivity() {
         setContent {
             val settings by store.settings.collectAsState()
             val resumeToken by resumeTick.collectAsState()
-            AutoClashTheme(settings.theme) {
+            YallaLudoClickerTheme(settings.theme) {
                 SettingsScreenV2(
                     settings = settings,
                     onUpdate = { transform -> store.update(transform) },
