@@ -200,7 +200,7 @@ class ClahAccessibilityService : AccessibilityService() {
                 } catch (_: Exception) {
                     null
                 }
-                pkg?.startsWith("com.supercell") == true
+                pkg == "com.yalla.yallagames"
             }
     }
 
@@ -260,7 +260,7 @@ class ClahAccessibilityService : AccessibilityService() {
          */
         fun isGameForeground(): Boolean {
             val pkg = currentForegroundPackage() ?: foregroundPackage ?: return true
-            return pkg.startsWith("com.supercell")
+            return pkg == "com.yalla.yallagames"
         }
 
         fun foregroundLabel(): String =
@@ -369,7 +369,7 @@ class ClahAccessibilityService : AccessibilityService() {
             )
         }
 
-        private const val TAG = "AutoClashAccessibility"
+        private const val TAG = "YallaLudoAccessibility"
         private const val SCREENSHOT_TIMEOUT_MS = 3_000L
     }
 }

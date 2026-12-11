@@ -9,12 +9,9 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
 
-    <!-- Explicit package visibility for Clash of Clans variants only; no QUERY_ALL_PACKAGES. -->
+    <!-- Explicit package visibility for Yalla Ludo only; no QUERY_ALL_PACKAGES. -->
     <queries>
-        <package android:name="com.supercell.clashofclans" />
-        <package android:name="com.supercell.clashofclans.overseas" />
-        <package android:name="com.supercell.clashofclans.kunlun" />
-        <package android:name="com.supercell.clashofclans.google" />
+        <package android:name="com.yalla.yallagames" />
         <package android:name="moe.shizuku.privileged.api" />
     </queries>
 
