@@ -133,7 +133,7 @@ class MacroPlayer(
                         if (!isActive || stopped) break
                         if (!pauseIfRequested()) break
                         if (!awaitGateClear()) break
-                        if (plan.stopOnBackground && !ensureForeground()) break
+                        if (!ensureForeground()) break
 
                         val gap = MacroTimeline.gapMillis(
                             (gesture.timestampMs - lastTimestamp).coerceAtLeast(0L),
@@ -201,7 +201,7 @@ class MacroPlayer(
                         }
                     }
                     if (iteration < plan.iterations && !stopped) {
-                        if (plan.stopOnBackground && !ensureForeground()) break
+                        if (!ensureForeground()) break
                         // The gap between runs is where a wall upgrade may run:
                         // the village is back and no gesture stream is active.
                         if (!pauseIfRequested()) break
@@ -263,7 +263,7 @@ class MacroPlayer(
             gesture.gestureType == "tap" &&
             gesture.timestampMs >= macro.durationMs - LATE_TAP_WINDOW_MS
 
-    /** Returns false when the run must stop because Clash left the foreground. */
+    /** Returns false when the run must stop because Yalla Ludo left the foreground. */
     private suspend fun pauseIfRequested(): Boolean {
         if (!paused) return !stopped
         if (pausedSince <= 0L) pausedSince = SystemClock.elapsedRealtime()
@@ -277,11 +277,11 @@ class MacroPlayer(
 
     private suspend fun ensureForeground(): Boolean {
         if (!ClahAccessibilityService.isGameForeground()) {
-            stopReason = "Clash left the foreground"
+            stopReason = "Yalla Ludo left the foreground"
             stopped = true
             BotState.setStatus(stopReason ?: "Playback stopped")
             BotState.setState(ControllerState.READY)
-            AppEventLog.log("playback stop reason=Clash left the foreground")
+            AppEventLog.log("playback stop reason=Yalla Ludo left the foreground")
             return false
         }
         if (!paused) return true
@@ -314,7 +314,7 @@ class MacroPlayer(
             while (remaining > 0L && !stopped) {
                 if (!pauseIfRequested()) break
                 if (!awaitGateClear()) break
-                if (stopOnBackground && !ensureForeground()) break
+                if (!ensureForeground()) break
                 if (totalMs >= COUNTDOWN_MIN_MS) {
                     val seconds = ((remaining + 999L) / 1000L).toInt()
                     BotState.setRepeatCountdown(seconds)
@@ -334,7 +334,7 @@ class MacroPlayer(
     private fun pauseReason(): String {
         val front = ClahAccessibilityService.foregroundLabel()
         return if (front.startsWith("com.clahbot")) {
-            "Paused — open Clash, then Resume"
+            "Paused — open Yalla Ludo, then Resume"
         } else {
             "Paused — " + front.take(18)
         }
