@@ -1,9 +1,9 @@
 <resources>
-    <string name="app_name">AutoClash</string>
-    <string name="accessibility_service_description">AutoClash replays the macros you record. Accessibility is used only to send your saved taps and swipes and, after an attack, to read the Clash of Clans result screen. Macros, loot and screenshots stay on this phone and are never uploaded. You can turn this service off at any time.</string>
-    <string name="notification_channel_name">AutoClash Controller</string>
+    <string name="app_name">Yalla Ludo Clicker</string>
+    <string name="accessibility_service_description">Yalla Ludo Clicker replays the macros you record. Accessibility is used only to send your saved taps and swipes in Yalla Ludo. Macros, loot and screenshots stay on this phone and are never uploaded. You can turn this service off at any time.</string>
+    <string name="notification_channel_name">Yalla Ludo Clicker Controller</string>
     <string name="notification_channel_desc">Keeps the floating controller and macro playback alive</string>
-    <string name="notification_title">AutoClash</string>
+    <string name="notification_title">Yalla Ludo Clicker</string>
     <string name="notification_idle">Controller ready</string>
     <plurals name="notification_recording">
         <item quantity="one">Recording — %1$d gesture</item>
@@ -26,10 +26,10 @@
     <string name="action_stop">Stop</string>
     <string name="action_reset_position">Reset position</string>
     <string name="playback_finished_title">Playback finished</string>
-    <string name="playback_finished_text">Tap to open the AutoClash menu.</string>
+    <string name="playback_finished_text">Tap to open the Yalla Ludo Clicker menu.</string>
     <string name="action_open_menu">Open menu</string>
     <string name="disclaimer_title">Educational use only</string>
-    <string name="disclaimer_body">Automation may violate Clash of Clans\' Terms of Service and can result in an account ban. Use at your own risk.</string>
+    <string name="disclaimer_body">Use saved macros responsibly and follow Yalla Ludo\'s Terms of Service.</string>
     <string name="macro_input_title">Edit value</string>
     <string name="macro_input_hint">Macro name</string>
     <string name="action_cancel">Cancel</string>
