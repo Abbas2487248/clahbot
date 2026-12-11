@@ -120,7 +120,7 @@ import com.clahbot.data.models.MacroSettingsDraft
 import com.clahbot.data.models.SessionAggregator
 import com.clahbot.execution.MacroTimeline
 import com.clahbot.service.FloatingMenuService
-import com.clahbot.ui.theme.AutoClashTheme
+import com.clahbot.ui.theme.Yalla Ludo ClickerTheme
 import com.clahbot.ui.theme.ElectricBlue
 import com.clahbot.ui.theme.Hairline
 import com.clahbot.ui.theme.PauseAmber
@@ -169,7 +169,7 @@ class MainActivity : ComponentActivity() {
             val settings by SettingsStore.get(this).settings.collectAsState()
             val historyRequest by historyRequests.collectAsState()
             val permissionsTick by permissionRefresh.collectAsState()
-            AutoClashTheme(settings.theme) {
+            Yalla Ludo ClickerTheme(settings.theme) {
                 DashboardScreen(
                     viewModel = viewModel,
                     startWithHistory = startWithHistory,
@@ -209,7 +209,7 @@ class MainActivity : ComponentActivity() {
         }
         if (!PermissionHelper.isAccessibilityEnabled(this)) {
             PermissionHelper.openAccessibilitySettings(this)
-            PermissionHelper.showToast(this, "Enable the AutoClash accessibility service, then try again")
+            PermissionHelper.showToast(this, "Enable the Yalla Ludo Clicker accessibility service, then try again")
             return
         }
         requestNotificationsIfNeeded()
@@ -219,7 +219,7 @@ class MainActivity : ComponentActivity() {
     private fun playMacro(macro: Macro) {
         BotState.setSelectedMacroId(macro.id)
         if (!PermissionHelper.isAccessibilityEnabled(this)) {
-            PermissionHelper.showToast(this, "Enable the AutoClash accessibility service first")
+            PermissionHelper.showToast(this, "Enable the Yalla Ludo Clicker accessibility service first")
             PermissionHelper.openAccessibilitySettings(this)
             return
         }
@@ -250,9 +250,9 @@ class MainActivity : ComponentActivity() {
         val send = Intent(Intent.ACTION_SEND).apply {
             type = "application/json"
             putExtra(Intent.EXTRA_STREAM, uri)
-            putExtra(Intent.EXTRA_SUBJECT, "AutoClash macro: ${macro.name}")
+            putExtra(Intent.EXTRA_SUBJECT, "Yalla Ludo Clicker macro: ${macro.name}")
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-            clipData = ClipData.newRawUri("AutoClash macro", uri)
+            clipData = ClipData.newRawUri("Yalla Ludo Clicker macro", uri)
         }
         try {
             startActivity(Intent.createChooser(send, "Share ${macro.name}"))
@@ -274,27 +274,16 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-private const val CLASH_PACKAGE = "com.supercell.clashofclans"
-private const val CLASH_MARKET = "market://details?id=$CLASH_PACKAGE"
-private const val CLASH_STORE = "https://play.google.com/store/apps/details?id=$CLASH_PACKAGE"
+private const val YALLA_PACKAGE = "com.yalla.yallagames"
+private const val YALLA_MARKET = "market://details?id=$YALLA_PACKAGE"
+private const val YALLA_STORE = "https://play.google.com/store/apps/details?id=$YALLA_PACKAGE"
 
-private val CLASH_CANDIDATES = listOf(
-    "com.supercell.clashofclans",
-    "com.supercell.clashofclans.overseas",
-    "com.supercell.clashofclans.kunlun",
-    "com.supercell.clashofclans.google"
-)
-
-private fun installedClashPackage(packageManager: PackageManager): String? {
-    for (pkg in CLASH_CANDIDATES) {
-        val info = try {
-            packageManager.getApplicationInfo(pkg, 0)
-        } catch (_: PackageManager.NameNotFoundException) {
-            null
-        }
-        if (info != null) return pkg
+private fun installedYallaPackage(packageManager: PackageManager): String? {
+    return try {
+        packageManager.getApplicationInfo(YALLA_PACKAGE, 0).packageName
+    } catch (_: PackageManager.NameNotFoundException) {
+        null
     }
-    return null
 }
 
 private data class PermissionProbe(
@@ -411,7 +400,7 @@ fun DashboardScreen(
                     if (imported != null) {
                         "Imported macro: ${imported.name}"
                     } else {
-                        "Not an AutoClash macro file"
+                        "Not an Yalla Ludo Clicker macro file"
                     },
                     Toast.LENGTH_LONG
                 ).show()
@@ -502,7 +491,7 @@ fun DashboardScreen(
                 overlay = PermissionHelper.canDrawOverlays(context),
                 accessibility = PermissionHelper.accessibilityStatus(context),
                 notifications = PermissionHelper.canPostNotifications(context),
-                game = installedClashPackage(context.packageManager)
+                game = installedYallaPackage(context.packageManager)
             )
         }
         overlayOk = probe.overlay
@@ -557,7 +546,7 @@ fun DashboardScreen(
     val confirmedAttacks = remember(attacks) { attacks.filter { it.confirmed } }
 
     val launchGame: () -> Unit = {
-        val pkg = installedClashPackage(context.packageManager)
+        val pkg = installedYallaPackage(context.packageManager)
         if (pkg == null) {
             showStoreDialog = true
         } else {
@@ -569,7 +558,7 @@ fun DashboardScreen(
                     context.startActivity(intent)
                     scope.launch { GameSessionTracker.ensureSession() }
                 } catch (_: Exception) {
-                    PermissionHelper.showToast(context, "Could not launch Clash of Clans")
+                    PermissionHelper.showToast(context, "Could not launch Yalla Ludo")
                 }
             }
         }
@@ -578,10 +567,10 @@ fun DashboardScreen(
     if (showStoreDialog) {
         AlertDialog(
             onDismissRequest = { showStoreDialog = false },
-            title = { Text("Clash of Clans not found") },
+            title = { Text("Yalla Ludo not found") },
             text = {
                 Text(
-                    "AutoClash could not find Clash of Clans on this device. " +
+                    "Yalla Ludo Clicker could not find Yalla Ludo on this device. " +
                         "Install it from the Play Store, then try again."
                 )
             },
@@ -778,7 +767,7 @@ fun DashboardScreen(
             }
             item {
                 AcGameCard(
-                    gameLabel = "Clash of Clans",
+                    gameLabel = "Yalla Ludo",
                     gameStatus = if (gamePackage != null) "Installed · ready" else "Not installed",
                     gameIcon = gameIcon,
                     session = activeSession ?: visibleSessions.firstOrNull(),
@@ -962,7 +951,7 @@ fun DashboardScreen(
                 item(key = "stats-sessions-empty") {
                     AcEmptyCard(
                         "No sessions yet",
-                        "Launch Clash of Clans or play a macro to open a session."
+                        "Launch Yalla Ludo or play a macro to open a session."
                     )
                 }
             } else {
@@ -1468,10 +1457,10 @@ private fun formatDelaySeconds(ms: Long): String =
 
 private fun openStore(context: android.content.Context) {
     try {
-        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(CLASH_MARKET)))
+        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(YALLA_MARKET)))
     } catch (_: ActivityNotFoundException) {
         try {
-            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(CLASH_STORE)))
+            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(YALLA_STORE)))
         } catch (_: Exception) {
             PermissionHelper.showToast(context, "No app available to open the Play Store")
         }
