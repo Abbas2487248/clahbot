@@ -42,7 +42,7 @@ data class Macro(
     val deviceWidth: Int = 0,
     val deviceHeight: Int = 0,
     val orientation: String = "portrait",
-    val gamePackage: String = "com.supercell.clashofclans",
+    val gamePackage: String = "com.yalla.yallagames",
     val gestures: List<RecordedGesture> = emptyList(),
     /** "once", "infinite", or a positive integer as a string. */
     val repeatMode: String = "once",
