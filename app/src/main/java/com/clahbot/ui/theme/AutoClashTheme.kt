@@ -57,7 +57,7 @@ private val LightScheme = lightColorScheme(
 )
 
 @Composable
-fun AutoClashTheme(mode: ThemeMode, content: @Composable () -> Unit) {
+fun YallaLudoClickerTheme(mode: ThemeMode, content: @Composable () -> Unit) {
     // Light is intentionally hidden until its surfaces are finished.
     MaterialTheme(
         colorScheme = DarkScheme,
