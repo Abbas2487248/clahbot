@@ -129,7 +129,7 @@ class MacroPlayer(
 
                     var lastTimestamp = 0L
                     var consecutiveDispatchFailures = 0
-                    for (gesture in gestures) {
+                    for ((gestureIndex, gesture) in gestures.withIndex()) {
                         if (!isActive || stopped) break
                         if (!pauseIfRequested()) break
                         if (!awaitGateClear()) break
@@ -158,7 +158,17 @@ class MacroPlayer(
                             )
                         }
 
+                        AppEventLog.log(
+                            "playback tap-check index=${gestureIndex + 1}/${gestures.size} " +
+                                "type=${gesture.gestureType} at=${gesture.timestampMs}ms " +
+                                "start=(${gesture.normalizedStartX},${gesture.normalizedStartY}) end=(${gesture.normalizedEndX},${gesture.normalizedEndY}) " +
+                                "duration=${gesture.durationMs}ms"
+                        )
                         val delivered = dispatch(service, gesture, macro.speedMultiplier)
+                        AppEventLog.log(
+                            "playback tap-result index=${gestureIndex + 1}/${gestures.size} " +
+                                "type=${gesture.gestureType} delivered=$delivered"
+                        )
                         if (delivered) {
                             consecutiveDispatchFailures = 0
                         } else if (!stopped) {
