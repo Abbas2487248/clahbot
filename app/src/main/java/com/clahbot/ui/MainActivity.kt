@@ -928,7 +928,7 @@ fun DashboardScreen(
                         AcEmptyCard(
                             if (statsScope == 0) "No session data" else "No attacks yet",
                             if (statsScope == 0) {
-                                "Switch to All time or launch Clash to start a session."
+                                "Switch to All time or launch Yalla Ludo to start a session."
                             } else {
                                 "Play a macro or scan a result screen."
                             }
